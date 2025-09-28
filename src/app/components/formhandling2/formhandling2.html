@@ -1,0 +1,32 @@
+<p>formhandling2 works!</p>
+
+
+<form action="" [formGroup]="userForm"  (ngSubmit)="onSubmit()" >
+
+    <label for="">Enter Name</label>
+    <input type="text"  name="name"  formControlName="name"  required>
+    <div  *ngIf="userForm.get('name')?.invalid && userForm.get('name')?.touched">
+        <!-- if fieldd is required and its not null & its touched -->
+        <p *ngIf="userForm.get('name')?.errors?.['required']">Name is required</p>
+        <p *ngIf="userForm.get('name')?.errors?.['minlength']">Name is too small</p>
+    </div>
+    <br/>
+    <label for="">Enter Email</label>
+    <input type="email"  name="email" formControlName="email" required>
+    <div  *ngIf="userForm.get('email')?.invalid && userForm.get('email')?.touched">
+        <!-- if fieldd is required and its not null & its touched -->
+        <p *ngIf="userForm.get('name')?.errors?.['required']">Email is required</p>
+        <p *ngIf="userForm.get('name')?.errors?.['email']">Invalid email address</p>
+    </div>
+    <br/>
+    <label for="">Enter Password</label>
+    <input type="password"  name="password" formControlName="password" required>
+    <div  *ngIf="userForm.get('password')?.invalid && userForm.get('password')?.touched">
+        <!-- if fieldd is required and its not null & its touched -->
+        <p *ngIf="userForm.get('password')?.errors?.['required']">Password is required</p>
+        <p *ngIf="userForm.get('password')?.errors?.['commonPassword']">This is commonly used password.</p>
+    </div>
+<br/>
+<input type="submit" value="Submit" >
+</form>
+

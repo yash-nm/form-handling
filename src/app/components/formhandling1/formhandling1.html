@@ -1,0 +1,31 @@
+<form action="" #userForm="ngForm"  (ngSubmit)="onSubmit(userForm)">
+    <!-- ngSubmit  returns too many properties like touched , untouched , dirty -->
+     <!-- dirty - change in existing value(its cant be dity if ts untouched)   -->
+    <!-- Template based form - Reference given  -->
+<!-- #userForm="ngForm"  is to convert normal to angular -->
+
+    <label for="" >Enter Email</label>
+    <!-- to  register child/ fields of form  -->
+    <input type="email" name="email" [(ngModel)] = "user.email" required>
+    <!-- When blank input submitted 
+     in console browser
+    _NgForm > form > control > email > error : {required: true}   -->
+
+    <!-- angular also adds css
+    ng-dirty ng-touched ng-invalid
+    we can apply css accordingly 
+    -->
+
+    <br/>
+
+    
+    <label for="" >Enter Password</label>
+    <input type="password" name="password" [(ngModel)] = "user.password" required> 
+    <!-- required : invalid : true  -->
+
+    <br/>
+
+    <!-- used invalid property in _NgForm -->
+    <input type="submit" value="Submit" [disabled]="userForm.invalid">
+
+</form>
